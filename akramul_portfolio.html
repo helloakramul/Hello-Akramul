@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Akramul Hossen — HR Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0a;
+    --ink-2: #1a1a1a;
+    --ink-3: #2c2c2c;
+    --ink-4: #444;
+    --mid: #888;
+    --light: #bbb;
+    --pale: #e8e8e8;
+    --paper: #f5f3ee;
+    --white: #fafaf8;
+    --accent: #0a0a0a;
+    --serif: 'Playfair Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Outfit', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease;
+    mix-blend-mode: difference;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: rgba(250,250,248,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--pale);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3rem 6rem 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--light);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--mid);
+    margin-bottom: 2.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink-4);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--ink);
+  }
+  .btn-dark:hover { background: var(--ink-3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--pale);
+  }
+  .btn-outline:hover { border-color: var(--light); background: var(--paper); }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-photo-frame {
+    width: 360px; height: 480px;
+    position: relative;
+  }
+  .hero-photo-bg {
+    position: absolute; inset: 0;
+    background: var(--paper);
+    border: 1px solid var(--pale);
+  }
+  .hero-photo-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+    mix-blend-mode: multiply;
+    display: block;
+  }
+
+  /* Initials placeholder when no image */
+  .hero-initials {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--pale);
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .hero-deco-line {
+    position: absolute;
+    right: 2rem; top: 50%;
+    transform: translateY(-50%);
+    width: 1px; height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--pale), transparent);
+  }
+
+  /* Floating stats */
+  .stat-float {
+    position: absolute;
+    background: var(--white);
+    border: 1px solid var(--pale);
+    padding: 1rem 1.25rem;
+    animation: float 6s ease-in-out infinite;
+  }
+  .stat-float:nth-child(1) { bottom: 15%; left: -2rem; animation-delay: 0s; }
+  .stat-float:nth-child(2) { top: 20%; right: 1rem; animation-delay: 2s; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 0.25rem;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 0.5px solid var(--pale);
+    border-bottom: 0.5px solid var(--pale);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .marquee-item::after {
+    content: '◆';
+    font-size: 0.4rem;
+    color: var(--light);
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block; height: 1px; width: 48px;
+    background: var(--pale);
+  }
+
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .section-heading em { font-style: italic; font-weight: 400; }
+
+  /* ABOUT */
+  #about {
+    background: var(--ink);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  #about .section-label { color: var(--mid); }
+  #about .section-label::after { background: var(--ink-3); }
+  #about .section-heading { color: var(--white); }
+
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2rem;
+    font-weight: 300;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .about-stat {
+    padding: 2.5rem;
+    border: 0.5px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .about-stat:hover { background: rgba(255,255,255,0.04); }
+  .about-stat-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .about-stat-unit { font-size: 1.5rem; }
+  .about-stat-label {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.5rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); }
+  .exp-grid { margin-top: 4rem; display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-top: 0.5px solid var(--pale);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .exp-item:hover { padding-left: 1rem; }
+  .exp-item:hover::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--ink);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    padding-top: 0.25rem;
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-top: 0.5rem;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .exp-duties { list-style: none; margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-duties li {
+    font-size: 0.88rem;
+    color: var(--ink-4);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .exp-duties li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--light);
+    font-family: var(--mono);
+  }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 0.5px solid var(--pale);
+    color: var(--mid);
+  }
+
+  /* SKILLS */
+  #skills { background: var(--paper); }
+  .skills-layout { margin-top: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+
+  .skill-category { padding: 3rem; border: 0.5px solid var(--pale); }
+  .skill-category-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2rem;
+  }
+  .skill-bars { display: flex; flex-direction: column; gap: 1.25rem; }
+  .skill-bar-item {}
+  .skill-bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+  .skill-bar-name { font-size: 0.85rem; color: var(--ink); font-weight: 400; }
+  .skill-bar-pct { font-family: var(--mono); font-size: 0.65rem; color: var(--mid); }
+  .skill-bar-track {
+    height: 2px;
+    background: var(--pale);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-bar-fill.animated { transform: scaleX(1); }
+
+  /* EDUCATION */
+  #education { background: var(--white); }
+  .edu-grid { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; }
+  .edu-card {
+    padding: 2.5rem;
+    border: 0.5px solid var(--pale);
+    position: relative;
+    transition: all 0.4s;
+    overflow: hidden;
+  }
+  .edu-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .edu-card:hover::after { transform: scaleX(1); }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .edu-major {
+    font-size: 0.8rem;
+    color: var(--mid);
+    margin-top: 0.4rem;
+    font-weight: 300;
+  }
+  .edu-school {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-top: 1.5rem;
+  }
+  .edu-meta { display: flex; justify-content: space-between; margin-top: 1rem; }
+  .edu-gpa { font-family: var(--serif); font-size: 1.5rem; font-weight: 900; color: var(--ink); }
+  .edu-year { font-family: var(--mono); font-size: 0.65rem; color: var(--mid); align-self: flex-end; }
+
+  /* ACHIEVEMENTS */
+  #achievements {
+    background: var(--ink);
+    color: var(--white);
+    padding: 7rem 3rem;
+  }
+  #achievements .section-label { color: rgba(255,255,255,0.4); }
+  #achievements .section-label::after { background: var(--ink-3); }
+  #achievements .section-heading { color: var(--white); }
+
+  .awards-grid { margin-top: 4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .award-card {
+    padding: 3rem;
+    border: 0.5px solid rgba(255,255,255,0.08);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .award-card:hover { background: rgba(255,255,255,0.04); }
+  .award-year {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .award-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .award-org {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.75rem;
+  }
+  .award-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* CERTIFICATIONS */
+  #certs { background: var(--paper); }
+  .certs-grid { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .cert-card {
+    padding: 2rem;
+    border: 0.5px solid var(--pale);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .cert-card:hover { background: var(--white); }
+  .cert-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--light);
+    margin-top: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-left {}
+  .contact-intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-4);
+    margin-top: 2rem;
+    font-weight: 300;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 0;
+    border-top: 0.5px solid var(--pale);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .contact-link:last-child { border-bottom: 0.5px solid var(--pale); }
+  .contact-link:hover { padding-left: 0.75rem; }
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .contact-link-value { font-size: 0.9rem; color: var(--ink); font-weight: 400; }
+  .contact-link-arrow { color: var(--light); font-size: 0.8rem; }
+
+  .contact-right {}
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .form-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--pale);
+    padding: 0.75rem 0;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-input:focus { border-color: var(--ink); }
+  .form-input::placeholder { color: var(--light); }
+  textarea.form-input { resize: none; min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-socials { display: flex; gap: 1.5rem; }
+  .footer-socials a {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--white); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* COUNT UP ANIMATION */
+  @keyframes countUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* PROGRESS LINE */
+  .progress-line {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--ink);
+    z-index: 2000;
+    transition: width 0.1s;
+  }
+
+  /* HERO ENTRANCE ANIMATIONS */
+  .hero-left > * { opacity: 0; animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.35s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.45s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.65s; }
+
+  .hero-photo-frame { opacity: 0; animation: slideLeft 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+
+  /* GLITCH effect on name */
+  .glitch {
+    position: relative;
+  }
+  .glitch:hover::before,
+  .glitch:hover::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    font-family: var(--serif);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+  .glitch:hover::before { color: rgba(0,0,0,0.2); animation: glitch1 0.3s steps(1) infinite; }
+  .glitch:hover::after { color: rgba(0,0,0,0.15); animation: glitch2 0.3s steps(1) infinite; }
+  @keyframes glitch1 {
+    0%,100% { clip-path: inset(0 0 80% 0); transform: translate(-2px, 0); }
+    50% { clip-path: inset(40% 0 20% 0); transform: translate(2px, 0); }
+  }
+  @keyframes glitch2 {
+    0%,100% { clip-path: inset(60% 0 0 0); transform: translate(2px, 0); }
+    50% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    #about { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .skills-layout { grid-template-columns: 1fr; }
+    nav { padding: 1.5rem 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    #about { padding: 5rem 1.5rem; }
+    #achievements { padding: 5rem 1.5rem; }
+    #contact { padding: 5rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-line" id="progressLine"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">M. A. Hossen</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">HR Professional · Dhaka, Bangladesh</div>
+    <h1 class="hero-name glitch" data-text="Md Akramul">Md Akramul<br><em>Hossen</em></h1>
+    <p class="hero-title">Executive — Human Resources & Administration</p>
+    <p class="hero-desc">A master-level HR professional with hands-on expertise in payroll, HRIS, ERP operations, and organizational effectiveness — committed to building people-first workplaces.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-dark">Get In Touch ↗</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-bg"></div>
+      <div class="hero-initials">AH</div>
+    </div>
+    <div class="stat-float" style="bottom:18%;left:-1.5rem;">
+      <div class="stat-num">3.73</div>
+      <div class="stat-label">MBA CGPA</div>
+    </div>
+    <div class="stat-float" style="top:22%;right:1rem;">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Yrs Experience</div>
+    </div>
+    <div class="hero-deco-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Payroll Management</span>
+    <span class="marquee-item">HR Operations</span>
+    <span class="marquee-item">HRIS Software</span>
+    <span class="marquee-item">ERP Systems</span>
+    <span class="marquee-item">Labor Law Compliance</span>
+    <span class="marquee-item">HR Analytics</span>
+    <span class="marquee-item">Talent Management</span>
+    <span class="marquee-item">Export Cash Incentives</span>
+    <span class="marquee-item">Attendance Administration</span>
+    <span class="marquee-item">Employee Lifecycle</span>
+    <span class="marquee-item">Payroll Management</span>
+    <span class="marquee-item">HR Operations</span>
+    <span class="marquee-item">HRIS Software</span>
+    <span class="marquee-item">ERP Systems</span>
+    <span class="marquee-item">Labor Law Compliance</span>
+    <span class="marquee-item">HR Analytics</span>
+    <span class="marquee-item">Talent Management</span>
+    <span class="marquee-item">Export Cash Incentives</span>
+    <span class="marquee-item">Attendance Administration</span>
+    <span class="marquee-item">Employee Lifecycle</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">About Me</div>
+    <h2 class="section-heading">Driving<br><em>Organizational</em><br>Excellence</h2>
+    <p class="about-text">A highly motivated and resourceful HR professional holding an MBA in Human Resources Management, with a proven track record of implementing innovative HR strategies, maintaining 100% payroll accuracy, and fostering positive work cultures within dynamic corporate environments.</p>
+  </div>
+  <div class="about-stats reveal reveal-delay-2">
+    <div class="about-stat">
+      <div class="about-stat-num">100<span class="about-stat-unit">%</span></div>
+      <div class="about-stat-label">Payroll Accuracy</div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">2<span class="about-stat-unit">+</span></div>
+      <div class="about-stat-label">Years Experience</div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">6</div>
+      <div class="about-stat-label">Certifications</div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">2</div>
+      <div class="about-stat-label">Awards Won</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Professional Experience</div>
+  <h2 class="section-heading reveal reveal-delay-1">Career<br><em>Journey</em></h2>
+  <div class="exp-grid">
+
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-date">Aug 2024 — Present</div>
+        <div class="exp-company">Aesthetic Eurasia</div>
+      </div>
+      <div>
+        <div class="exp-role">Executive — HR & Administration</div>
+        <ul class="exp-duties">
+          <li>End-to-end payroll processing and disbursement with 100% accuracy and timely salary payments</li>
+          <li>Streamlined full employee lifecycle with HRIS and personnel record management ensuring audit readiness</li>
+          <li>Daily ERP verification of purchase notes maintaining precise financial and procurement records</li>
+          <li>Managed attendance tracking via Rumy Access Management software with real-time HRIS visibility</li>
+          <li>Coordinated internal communications, office facility management, and daily administrative functions</li>
+          <li>Generated monthly HR analytical reports; oversaw client invoice issuance through AE CRM</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Payroll</span><span class="tag">HRIS</span><span class="tag">ERP</span><span class="tag">HR Analytics</span><span class="tag">Cash Incentive</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-date">Aug 2023 — Nov 2023</div>
+        <div class="exp-company">Modhumoti Bank PLC</div>
+      </div>
+      <div>
+        <div class="exp-role">Administrative Intern</div>
+        <ul class="exp-duties">
+          <li>Facilitated procurement workflows by issuing official work orders to vendors</li>
+          <li>Managed issuance of business cards for new hires and existing staff</li>
+          <li>Audited daily requisition forms for accuracy before updating the MMBPLC ERP</li>
+          <li>Tracked and updated daily vehicle logs and fuel expenditures in the ERP system</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Procurement</span><span class="tag">ERP</span><span class="tag">Administration</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Competencies</div>
+  <h2 class="section-heading reveal reveal-delay-1">Skills &<br><em>Expertise</em></h2>
+  <div class="skills-layout">
+    <div class="skill-category reveal">
+      <div class="skill-category-title">Core HR Skills</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">Payroll Management</span><span class="skill-bar-pct">98%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.98"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">HR Operations & Lifecycle</span><span class="skill-bar-pct">92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">HRIS Software</span><span class="skill-bar-pct">88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">Labor Law Compliance</span><span class="skill-bar-pct">85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">HR Metrics & Analytics</span><span class="skill-bar-pct">82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.82"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skill-category reveal reveal-delay-1">
+      <div class="skill-category-title">Technical & Tools</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">Advanced Excel</span><span class="skill-bar-pct">90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">ERP Process Optimization</span><span class="skill-bar-pct">87%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.87"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">Google Workspace / Sheets</span><span class="skill-bar-pct">88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">MS Office Suite</span><span class="skill-bar-pct">92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-top"><span class="skill-bar-name">Conflict Management</span><span class="skill-bar-pct">80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="0.80"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label reveal">Academic Background</div>
+  <h2 class="section-heading reveal reveal-delay-1">Education &<br><em>Qualifications</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">Master of Business Administration</div>
+      <div class="edu-major">Human Resources Management (HRM)</div>
+      <div class="edu-school">Daffodil International University</div>
+      <div class="edu-meta">
+        <div class="edu-gpa">3.73</div>
+        <div class="edu-year">2022 – 2024</div>
+      </div>
+    </div>
+    <div class="edu-card reveal reveal-delay-1">
+      <div class="edu-degree">Bachelor of Business Administration</div>
+      <div class="edu-major">Management</div>
+      <div class="edu-school">Bangladesh Army University of Science & Technology</div>
+      <div class="edu-meta">
+        <div class="edu-gpa">3.23</div>
+        <div class="edu-year">2017 – 2022</div>
+      </div>
+    </div>
+    <div class="edu-card reveal reveal-delay-2">
+      <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+      <div class="edu-major">Science</div>
+      <div class="edu-school">Joypurhat Shahid Zia College</div>
+      <div class="edu-meta">
+        <div class="edu-gpa">4.08</div>
+        <div class="edu-year">Class of 2017</div>
+      </div>
+    </div>
+    <div class="edu-card reveal reveal-delay-3">
+      <div class="edu-degree">Secondary School Certificate (SSC)</div>
+      <div class="edu-major">Science</div>
+      <div class="edu-school">Panchbibi Balighata Alim Madrasha</div>
+      <div class="edu-meta">
+        <div class="edu-gpa">3.17</div>
+        <div class="edu-year">Class of 2015</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label reveal">Recognition</div>
+  <h2 class="section-heading reveal reveal-delay-1">Awards &<br><em>Honours</em></h2>
+  <div class="awards-grid">
+    <div class="award-card reveal">
+      <div class="award-year">2025</div>
+      <div class="award-title">Special Contribution Award</div>
+      <div class="award-org">Aesthetic Eurasia · 2025</div>
+      <div class="award-desc">Recognized for exceptional performance in streamlining HR & Admin operations — cited for dedication to 100% payroll accuracy and strategic oversight of Export Cash Incentives.</div>
+    </div>
+    <div class="award-card reveal reveal-delay-1">
+      <div class="award-year">2024</div>
+      <div class="award-title">Dedicated Contributor Award</div>
+      <div class="award-org">Aesthetic Eurasia · 2024</div>
+      <div class="award-desc">Recognized for fast-growing performance in streamlining HR & Admin operations within the organization during the first year of joining.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label reveal">Continuous Learning</div>
+  <h2 class="section-heading reveal reveal-delay-1">Professional<br><em>Certifications</em></h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-name">Strategic Human Resources</div>
+      <div class="cert-issuer">LinkedIn Learning</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-name">Payroll Management</div>
+      <div class="cert-issuer">Great Learning</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-name">HRM — Strategy to Execution</div>
+      <div class="cert-issuer">Great Learning</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-name">Communication Hacks</div>
+      <div class="cert-issuer">10 Minutes School</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-name">Business Analysis</div>
+      <div class="cert-issuer">SimpliLearn SkillUP</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-name">Effective Compliance Program</div>
+      <div class="cert-issuer">COURSERA</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-heading reveal reveal-delay-1">Let's<br><em>Connect</em></h2>
+    <p class="contact-intro reveal reveal-delay-2">Open to new opportunities, collaborations, and conversations about HR leadership, organizational development, and workforce strategy.</p>
+    <div class="contact-links reveal reveal-delay-3">
+      <a href="mailto:akramulhossen.hr@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">akramulhossen.hr@gmail.com</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="tel:+8801909476669" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-value">+880 1909 476 669</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/akramul-hossen" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">linkedin.com/in/akramul-hossen</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-value">Mirpur, Dhaka, Bangladesh</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-right reveal reveal-delay-2">
+    <div class="section-label">Send a Message</div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="Full Name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input type="text" class="form-input" placeholder="Job Opportunity / Collaboration">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Your message..."></textarea>
+      </div>
+      <button class="btn btn-dark" style="align-self:flex-start;">Send Message ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Md Akramul Hossen</div>
+  <div class="footer-copy">© 2025 · HR Executive · Dhaka, Bangladesh</div>
+  <div class="footer-socials">
+    <a href="https://www.linkedin.com/in/akramul-hossen" target="_blank">LinkedIn</a>
+    <a href="mailto:akramulhossen.hr@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .exp-item, .cert-card, .edu-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+    });
+  });
+
+  // Progress line
+  const progressLine = document.getElementById('progressLine');
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progressLine.style.width = scrolled + '%';
+  });
+
+  // Intersection Observer for scroll reveals
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bars animation
+  const skillFills = document.querySelectorAll('.skill-bar-fill');
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fill = entry.target;
+        const width = fill.getAttribute('data-width');
+        fill.style.transform = `scaleX(${width})`;
+        fill.classList.add('animated');
+        skillObserver.unobserve(fill);
+      }
+    });
+  }, { threshold: 0.5 });
+  skillFills.forEach(el => skillObserver.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 200) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+    });
+  });
+</script>
+</body>
+</html>
